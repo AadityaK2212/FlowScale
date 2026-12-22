@@ -487,18 +487,18 @@ void MainWindow::PaintSidebar() {
     RECT crc{};
     GetClientRect(hwnd_, &crc);
     const int W = Dp(kSidebarW);
-    FillRound({ 0, 0, W, crc.bottom }, 0, pal::Sidebar);
+   FillRound({ 0, 0, W, crc.bottom }, 0, pal::Sidebar);
     rt_->DrawLine({ float(W) + .5f, 0 }, { float(W) + .5f, float(crc.bottom) }, Brush(pal::Border), 1.f);
 
     // logo block
     const RECT logo{ Dp(24), Dp(20), Dp(24) + Dp(28), Dp(20) + Dp(28) };
     FillRound(logo, Dpf(8), pal::Accent);
-    Txt(logo, L"F", fButton_, pal::Text);
-    Txt({ Dp(24) + Dp(38), Dp(18), W - Dp(12), Dp(42) }, L"FlowScale", fTitle_, pal::Text);
-    Txt({ Dp(24) + Dp(38), Dp(44), W - Dp(12), Dp(60) }, L"v" FS_VERSION, fTiny_, pal::Text3);
+    Txt(logo, L"F", fButton_.Get(), pal::Text);
+    Txt({ Dp(24) + Dp(38), Dp(18), W - Dp(12), Dp(42) }, L"FlowScale", fTitle_.Get(), pal::Text);
+    Txt({ Dp(24) + Dp(38), Dp(44), W - Dp(12), Dp(60) }, L"v" FS_VERSION, fTiny_.Get(), pal::Text3);
 
     // profiles caption + add/delete
-    Txt({ Dp(24), Dp(88), geo_.minus.left, Dp(106) }, L"PROFILES", fTiny_, pal::Text3);
+    Txt({ Dp(24), Dp(88), geo_.minus.left, Dp(106) }, L"PROFILES", fTiny_.Get(), pal::Text3);
     HoverGlyphButton(geo_.plus, L"+", hover_ == HIT_PLUS);
     HoverGlyphButton(geo_.minus, L"\x2013", hover_ == HIT_MINUS);
 
